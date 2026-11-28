@@ -10,8 +10,14 @@ static void row(const unsigned char *p, size_t n)
 
     while (i < 16)
     {
-        out[j++] = i < n ? hex[p[i] >> 4] : ' ';
-        out[j++] = i < n ? hex[p[i] & 15] : ' ';
+        out[j] = ' ';
+        out[j + 1] = ' ';
+        if (i < n)
+        {
+            out[j] = hex[p[i] / 16];
+            out[j + 1] = hex[p[i] % 16];
+        }
+        j += 2;
         if (i % 2 == 1)
             out[j++] = ' ';
         i++;
@@ -19,7 +25,10 @@ static void row(const unsigned char *p, size_t n)
     i = 0;
     while (i < n)
     {
-        out[j++] = (p[i] >= 32 && p[i] <= 126) ? p[i] : '.';
+        out[j] = '.';
+        if (p[i] >= 32 && p[i] <= 126)
+            out[j] = p[i];
+        j++;
         i++;
     }
     out[j++] = '\n';
@@ -33,7 +42,9 @@ void print_memory(const void *addr, size_t size)
 
     while (size)
     {
-        n = size < 16 ? size : 16;
+        n = 16;
+        if (size < 16)
+            n = size;
         row(p, n);
         p += n;
         size -= n;

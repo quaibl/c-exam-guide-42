@@ -11,14 +11,16 @@ void print_memory(const void *addr, size_t size)
 
     while (size)
     {
-        n = size < 16 ? size : 16;
+        n = 16;
+        if (size < 16)
+            n = size;
         i = 0;
         while (i < 16)
         {
             if (i < n)
             {
-                write(1, hex + (p[i] >> 4), 1);
-                write(1, hex + (p[i] & 15), 1);
+                write(1, hex + p[i] / 16, 1);
+                write(1, hex + p[i] % 16, 1);
             }
             else
                 write(1, "  ", 2);
@@ -29,7 +31,9 @@ void print_memory(const void *addr, size_t size)
         i = 0;
         while (i < n)
         {
-            c = (p[i] >= 32 && p[i] <= 126) ? p[i] : '.';
+            c = '.';
+            if (p[i] >= 32 && p[i] <= 126)
+                c = p[i];
             write(1, &c, 1);
             i++;
         }

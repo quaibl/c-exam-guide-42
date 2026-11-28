@@ -37,7 +37,8 @@ int main(int argc, char **argv)
             j = 1;
             while (argv[i][j])
             {
-                c = argv[i][j++];
+                c = argv[i][j];
+                j++;
                 if (c == 'h') help = 1;
                 else if (c >= 'a' && c <= 'z') flags |= 1u << (c - 'a');
                 else invalid = 1;

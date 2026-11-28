@@ -23,7 +23,8 @@ static int group(char **s, char expected)
 
     while (**s)
     {
-        c = *(*s)++;
+        c = **s;
+        (*s)++;
         if (opening(c))
         {
             if (!group(s, c))

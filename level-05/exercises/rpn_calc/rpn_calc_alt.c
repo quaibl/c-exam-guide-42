@@ -19,7 +19,8 @@ static int number(char *s, long long *out)
     if (*s < '0' || *s > '9') return (0);
     while (*s >= '0' && *s <= '9')
     {
-        n = n * 10 + *s++ - '0';
+        n = n * 10 + *s - '0';
+        s++;
         if (n > 2147483647LL + (sign < 0)) return (0);
     }
     if (*s) return (0);
@@ -30,11 +31,16 @@ static int number(char *s, long long *out)
 static int calculate(long long a, long long b, char c, long long *out)
 {
     if ((c == '/' || c == '%') && b == 0) return (0);
-    if (c == '+') *out = a + b;
-    else if (c == '-') *out = a - b;
-    else if (c == '*') *out = a * b;
-    else if (c == '/') *out = a / b;
-    else *out = a % b;
+    if (c == '+')
+        *out = a + b;
+    else if (c == '-')
+        *out = a - b;
+    else if (c == '*')
+        *out = a * b;
+    else if (c == '/')
+        *out = a / b;
+    else
+        *out = a % b;
     return (*out >= -2147483648LL && *out <= 2147483647LL);
 }
 
@@ -52,13 +58,15 @@ static int token(char *s, long long *stack, int *top)
     else
     {
         if (!number(s, &result)) return (0);
-        stack[(*top)++] = result;
+        stack[*top] = result;
+        (*top)++;
     }
     return (1);
 }
 
 static int evaluate(char *s, long long *out)
 {
+    long long *stack;
     int len = 0;
     int top = 0;
     char *start;
@@ -66,7 +74,9 @@ static int evaluate(char *s, long long *out)
     int ok = 1;
 
     while (s[len]) len++;
-    long long stack[len + 1];
+    stack = malloc((len + 1) * sizeof(*stack));
+    if (!stack)
+        return (0);
     while (*s && ok)
     {
         while (*s == ' ') s++;
@@ -78,9 +88,12 @@ static int evaluate(char *s, long long *out)
         ok = token(start, stack, &top);
         *s = saved;
     }
-    if (!ok || top != 1) return (0);
-    *out = stack[0];
-    return (1);
+    if (ok && top == 1)
+        *out = stack[0];
+    else
+        ok = 0;
+    free(stack);
+    return (ok);
 }
 
 int main(int argc, char **argv)

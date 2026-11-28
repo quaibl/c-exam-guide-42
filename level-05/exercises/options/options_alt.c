@@ -25,10 +25,13 @@ static int parse(char *s, unsigned int *flags)
     int status = 0;
     char c;
 
-    if (*s++ != '-' || !*s) return (1);
+    if (*s != '-' || !s[1])
+        return (1);
+    s++;
     while (*s)
     {
-        c = *s++;
+        c = *s;
+        s++;
         if (c == 'h') status |= 2;
         else if (c < 'a' || c > 'z') status |= 1;
         else *flags |= 1u << (c - 'a');
@@ -43,7 +46,10 @@ int main(int argc, char **argv)
     int status = 0;
 
     while (i < argc)
-        status |= parse(argv[i++], &flags);
+    {
+        status |= parse(argv[i], &flags);
+        i++;
+    }
     if (argc == 1 || (status & 2)) usage();
     else if (status & 1) write(1, "Invalid Option\n", 15);
     else bits(flags);

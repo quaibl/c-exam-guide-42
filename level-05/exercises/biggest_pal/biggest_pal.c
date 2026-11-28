@@ -4,7 +4,10 @@ static int palindrome(char *s, int a, int b)
 {
     while (a < b)
     {
-        if (s[a++] != s[b--]) return (0);
+        if (s[a] != s[b])
+            return (0);
+        a++;
+        b--;
     }
     return (1);
 }

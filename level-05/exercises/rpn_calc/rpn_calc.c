@@ -19,7 +19,8 @@ static int number(char *s, long long *out)
     if (*s < '0' || *s > '9') return (0);
     while (*s >= '0' && *s <= '9')
     {
-        n = n * 10 + *s++ - '0';
+        n = n * 10 + *s - '0';
+        s++;
         if (n > 2147483647LL + (sign < 0)) return (0);
     }
     if (*s) return (0);
@@ -30,11 +31,16 @@ static int number(char *s, long long *out)
 static int calculate(long long a, long long b, char c, long long *out)
 {
     if ((c == '/' || c == '%') && b == 0) return (0);
-    if (c == '+') *out = a + b;
-    else if (c == '-') *out = a - b;
-    else if (c == '*') *out = a * b;
-    else if (c == '/') *out = a / b;
-    else *out = a % b;
+    if (c == '+')
+        *out = a + b;
+    else if (c == '-')
+        *out = a - b;
+    else if (c == '*')
+        *out = a * b;
+    else if (c == '/')
+        *out = a / b;
+    else
+        *out = a % b;
     return (*out >= -2147483648LL && *out <= 2147483647LL);
 }
 
@@ -72,7 +78,11 @@ int main(int argc, char **argv)
             }
             else ok = 0;
         }
-        else if (number(start, &result)) stack[top++] = result;
+        else if (number(start, &result))
+        {
+            stack[top] = result;
+            top++;
+        }
         else ok = 0;
         *s = saved;
     }

@@ -18,20 +18,22 @@ static int match(char a, char b)
 
 static int valid(char *s)
 {
-    int len = 0;
     int top = 0;
     int i = 0;
+    char c;
 
-    while (s[len])
-        len++;
-    char stack[len + 1];
+    /* Reuse the already-read part of the writable argument. */
     while (s[i])
     {
-        if (opening(s[i]))
-            stack[top++] = s[i];
-        else if (closing(s[i]))
+        c = s[i];
+        if (opening(c))
         {
-            if (!top || !match(stack[top - 1], s[i]))
+            s[top] = c;
+            top++;
+        }
+        else if (closing(c))
+        {
+            if (!top || !match(s[top - 1], c))
                 return (0);
             top--;
         }
