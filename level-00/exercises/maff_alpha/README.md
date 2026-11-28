@@ -5,3 +5,5 @@ Walk forward from a to z, alternating lowercase and uppercase, starting lowercas
 **Allowed external function:** `write`
 
 `cc -Wall -Wextra -Werror maff_alpha.c -o exercise`
+
+Model A practices a character loop. Model B writes the exact fixed output. Compile one file at a time; for submission, use the filename requested by the subject.
