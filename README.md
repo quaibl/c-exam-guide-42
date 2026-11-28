@@ -26,13 +26,15 @@ The goal is to understand the logic behind each exercise, recognize recurring pa
 
 | Level | Focus | Planned exercises |
 |:---:|---|---:|
-| 00 | Absolute Fundamentals | 11 |
+| 00 | [Absolute Fundamentals](level-00/) | 11 |
 | 01 | Basic C Programming | 12 |
 | 02 | Intermediate Programming | 20 |
 | 03 | Algorithms & Problem Solving | 15 |
 | 04 | Advanced C Programming | 14 |
 | 05 | Complex Problem Solving | 6 |
 | | **Total** | **78** |
+
+**Available now:** [Level 00 — 11 exercises and 19 C solutions](level-00/).
 
 ## Learning approach
 
