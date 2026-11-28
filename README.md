@@ -7,7 +7,7 @@
 **From C fundamentals to advanced problem solving**
 
 ![Language](https://img.shields.io/badge/Language-C-00599C?style=flat-square&logo=c&logoColor=white)
-![Exercises](https://img.shields.io/badge/Planned%20exercises-78-16a34a?style=flat-square)
+![Exercises](https://img.shields.io/badge/Exercises-78-16a34a?style=flat-square)
 ![Levels](https://img.shields.io/badge/Levels-6-7c3aed?style=flat-square)
 ![Languages](https://img.shields.io/badge/Study%20guides-EN%20%7C%20FR%20%7C%20AR-0891b2?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-In%20development-f59e0b?style=flat-square)
@@ -31,10 +31,10 @@ The goal is to understand the logic behind each exercise, recognize recurring pa
 | 02 | [Intermediate Programming](level-02/) | 20 |
 | 03 | [Algorithms & Problem Solving](level-03/) | 15 |
 | 04 | [Advanced C Programming](level-04/) | 14 |
-| 05 | Complex Problem Solving | 6 |
+| 05 | [Complex Problem Solving](level-05/) | 6 |
 | | **Total** | **78** |
 
-**Available now:** [Level 00 — 11 exercises and 19 C solutions](level-00/) · [Level 01 — 12 exercises and 24 C solutions](level-01/) · [Level 02 — 20 exercises and 40 C solutions](level-02/) · [Level 03 — 15 exercises and 30 C solutions](level-03/) · [Level 04 — 14 exercises and 28 C solutions](level-04/).
+**Available now:** [Level 00 — 11 exercises and 19 C solutions](level-00/) · [Level 01 — 12 exercises and 24 C solutions](level-01/) · [Level 02 — 20 exercises and 40 C solutions](level-02/) · [Level 03 — 15 exercises and 30 C solutions](level-03/) · [Level 04 — 14 exercises and 28 C solutions](level-04/) · [Level 05 — 6 exercises and 12 C solutions](level-05/).
 
 ## Learning approach
 
@@ -65,7 +65,7 @@ Function-only exercises require a separate test entry point or an enabled test h
 
 ## Project structure
 
-The repository will be organized into six progressive levels, with C source files and study guides for each level, followed by mock exams and quick revision sheets. Materials will be added progressively.
+All six progressive exercise levels are available as C source files. Study guides, mock exams and quick revision sheets are being published progressively.
 
 ## Author
 
