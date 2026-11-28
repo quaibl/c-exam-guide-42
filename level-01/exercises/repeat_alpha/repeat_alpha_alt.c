@@ -20,8 +20,11 @@ int main(int argc, char **argv)
         while (argv[1][i])
         {
             count = repeat_count(argv[1][i]);
-            while (count-- > 0)
+            while (count > 0)
+            {
                 write(1, &argv[1][i], 1);
+                count--;
+            }
             i++;
         }
     }

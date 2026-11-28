@@ -2,26 +2,28 @@
 
 static char transform(char c)
 {
-    if (c >= 'a' && c <= 'z')
-        c = 'a' + (c - 'a' + 13) % 26;
-    else if (c >= 'A' && c <= 'Z')
-        c = 'A' + (c - 'A' + 13) % 26;
+    if ((c >= 'a' && c <= 'm')
+        || (c >= 'A' && c <= 'M'))
+        c += 13;
+    else if ((c >= 'n' && c <= 'z')
+        || (c >= 'N' && c <= 'Z'))
+        c -= 13;
     return (c);
 }
 
 int main(int argc, char **argv)
 {
-    int i;
+    char *str;
     char c;
 
-    i = 0;
     if (argc == 2)
     {
-        while (argv[1][i])
+        str = argv[1];
+        while (*str)
         {
-            c = transform(argv[1][i]);
+            c = transform(*str);
             write(1, &c, 1);
-            i++;
+            str++;
         }
     }
     write(1, "\n", 1);

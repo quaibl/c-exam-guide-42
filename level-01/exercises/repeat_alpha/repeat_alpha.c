@@ -17,8 +17,11 @@ int main(int argc, char **argv)
                 count = c - 'a' + 1;
             else if (c >= 'A' && c <= 'Z')
                 count = c - 'A' + 1;
-            while (count-- > 0)
+            while (count > 0)
+            {
                 write(1, &c, 1);
+                count--;
+            }
             i++;
         }
     }
