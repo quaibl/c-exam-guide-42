@@ -1,35 +1,46 @@
 #include <stdlib.h>
 
-char *ft_itoa(int nbr)
+static int count_digits(long n)
 {
-    unsigned int n;
-    unsigned int tmp;
-    int len = 1;
-    int neg = (nbr < 0);
-    char *s;
+    int len;
 
-    n = (unsigned int)nbr;
-    if (neg)
-        n = 0u - n;
-    tmp = n;
-    while (tmp >= 10)
+    len = 1;
+    if (n < 0)
+        len++;
+    while (n <= -10 || n >= 10)
     {
-        tmp /= 10;
+        n /= 10;
         len++;
     }
-    len += neg;
-    s = malloc(len + 1);
-    if (!s)
+    return (len);
+}
+
+char *ft_itoa(int nbr)
+{
+    long n;
+    int len;
+    char *str;
+
+    n = nbr;
+    len = count_digits(n);
+    str = malloc(len + 1);
+    if (!str)
         return (NULL);
-    s[len] = '\0';
-    do
+    str[len] = '\0';
+    if (n < 0)
     {
-        s[--len] = '0' + n % 10;
+        str[0] = '-';
+        n = -n;
+    }
+    if (n == 0)
+        str[0] = '0';
+    while (n > 0)
+    {
+        len--;
+        str[len] = n % 10 + '0';
         n /= 10;
-    } while (n);
-    if (neg)
-        s[0] = '-';
-    return (s);
+    }
+    return (str);
 }
 
 /* TEST A - Command-line arguments

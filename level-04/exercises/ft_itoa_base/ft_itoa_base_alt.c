@@ -1,30 +1,57 @@
 #include <stdlib.h>
 
+static void reverse(char *s, int len)
+{
+    int i;
+    char tmp;
+
+    i = 0;
+    len--;
+    while (i < len)
+    {
+        tmp = s[i];
+        s[i] = s[len];
+        s[len] = tmp;
+        i++;
+        len--;
+    }
+}
+
 char *ft_itoa_base(int value, int base)
 {
-    char buf[sizeof(int) * 8 + 2];
-    unsigned int n = (unsigned int)value;
-    int i = sizeof(buf) - 1;
-    int j = 0;
+    unsigned int n;
+    int neg;
+    int i;
     char *s;
 
-    if (base == 10 && value < 0)
-        n = 0u - n;
     if (base < 2 || base > 16)
         return (NULL);
-    buf[i] = '\0';
-    do
-    {
-        buf[--i] = "0123456789ABCDEF"[n % base];
-        n /= base;
-    } while (n);
-    if (base == 10 && value < 0)
-        buf[--i] = '-';
-    s = malloc(sizeof(buf) - i);
+    s = malloc(34);
     if (!s)
         return (NULL);
-    while (i < (int)sizeof(buf))
-        s[j++] = buf[i++];
+    n = (unsigned int)value;
+    neg = (base == 10 && value < 0);
+    if (neg)
+        n = -(long)value;
+    i = 0;
+    if (n == 0)
+    {
+        s[i] = '0';
+        i++;
+    }
+    while (n > 0)
+    {
+        s[i] = "0123456789ABCDEF"[n % base];
+        i++;
+        n /= base;
+    }
+    if (neg)
+    {
+        s[i] = '-';
+        i++;
+    }
+    s[i] = '\0';
+    reverse(s, i);
     return (s);
 }
 

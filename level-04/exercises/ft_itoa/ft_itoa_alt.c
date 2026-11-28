@@ -1,28 +1,53 @@
 #include <stdlib.h>
 
+static void reverse(char *s, int len)
+{
+    int i;
+    char tmp;
+
+    i = 0;
+    len--;
+    while (i < len)
+    {
+        tmp = s[i];
+        s[i] = s[len];
+        s[len] = tmp;
+        i++;
+        len--;
+    }
+}
+
 char *ft_itoa(int nbr)
 {
-    char buf[sizeof(int) * 8 + 2];
-    unsigned int n = (unsigned int)nbr;
-    int i = sizeof(buf) - 1;
-    int j = 0;
+    long n;
     char *s;
+    int i;
 
-    if (nbr < 0)
-        n = 0u - n;
-    buf[i] = '\0';
-    do
-    {
-        buf[--i] = '0' + n % 10;
-        n /= 10;
-    } while (n);
-    if (nbr < 0)
-        buf[--i] = '-';
-    s = malloc(sizeof(buf) - i);
+    s = malloc(12);
     if (!s)
         return (NULL);
-    while (i < (int)sizeof(buf))
-        s[j++] = buf[i++];
+    n = nbr;
+    if (n < 0)
+        n = -n;
+    i = 0;
+    if (n == 0)
+    {
+        s[i] = '0';
+        i++;
+    }
+    while (n > 0)
+    {
+        s[i] = n % 10 + '0';
+        i++;
+        n /= 10;
+    }
+    if (nbr < 0)
+    {
+        s[i] = '-';
+        i++;
+    }
+    s[i] = '\0';
+    reverse(s, i);
     return (s);
 }
 

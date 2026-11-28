@@ -3,20 +3,28 @@
 
 void ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)())
 {
-    t_list *node;
+    t_list *current;
+    t_list *previous;
+    t_list *next;
 
     if (!begin_list)
         return;
-    while (*begin_list)
+    current = *begin_list;
+    previous = NULL;
+    while (current)
     {
-        node = *begin_list;
-        if (cmp(node->data, data_ref) == 0)
+        next = current->next;
+        if (cmp(current->data, data_ref) == 0)
         {
-            *begin_list = node->next;
-            free(node);
+            if (previous)
+                previous->next = next;
+            else
+                *begin_list = next;
+            free(current);
         }
         else
-            begin_list = &node->next;
+            previous = current;
+        current = next;
     }
 }
 

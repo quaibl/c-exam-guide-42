@@ -47,7 +47,8 @@ char **ft_split(char *str)
             out[i][j] = str[j];
             j++;
         }
-        out[i++][j] = '\0';
+        out[i][j] = '\0';
+        i++;
         str += len;
     }
     out[i] = NULL;

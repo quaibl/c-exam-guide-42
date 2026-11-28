@@ -3,13 +3,23 @@
 static int jump(char *s, int i, int dir)
 {
     int depth = 1;
+    char open;
+    char close;
+
+    open = '[';
+    close = ']';
+    if (dir == -1)
+    {
+        open = ']';
+        close = '[';
+    }
 
     while (depth)
     {
         i += dir;
-        if (s[i] == (dir == 1 ? '[' : ']'))
+        if (s[i] == open)
             depth++;
-        else if (s[i] == (dir == 1 ? ']' : '['))
+        else if (s[i] == close)
             depth--;
     }
     return (i);

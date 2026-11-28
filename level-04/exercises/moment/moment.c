@@ -29,18 +29,29 @@ char *moment(unsigned int duration)
     j = len;
     s[j++] = ' ';
     t = n;
-    do
+    if (t == 0)
+        s[0] = '0';
+    while (t > 0)
     {
-        s[--len] = '0' + t % 10;
+        len--;
+        s[len] = '0' + t % 10;
         t /= 10;
-    } while (t);
+    }
     len = 0;
     while (names[i][len])
-        s[j++] = names[i][len++];
+    {
+        s[j] = names[i][len];
+        j++;
+        len++;
+    }
     if (n != 1)
         s[j++] = 's';
     while (*tail)
-        s[j++] = *tail++;
+    {
+        s[j] = *tail;
+        j++;
+        tail++;
+    }
     s[j] = '\0';
     return (s);
 }
