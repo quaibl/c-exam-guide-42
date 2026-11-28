@@ -30,11 +30,11 @@ The goal is to understand the logic behind each exercise, recognize recurring pa
 | 01 | [Basic C Programming](level-01/) | 12 |
 | 02 | [Intermediate Programming](level-02/) | 20 |
 | 03 | [Algorithms & Problem Solving](level-03/) | 15 |
-| 04 | Advanced C Programming | 14 |
+| 04 | [Advanced C Programming](level-04/) | 14 |
 | 05 | Complex Problem Solving | 6 |
 | | **Total** | **78** |
 
-**Available now:** [Level 00 — 11 exercises and 19 C solutions](level-00/) · [Level 01 — 12 exercises and 24 C solutions](level-01/) · [Level 02 — 20 exercises and 40 C solutions](level-02/) · [Level 03 — 15 exercises and 30 C solutions](level-03/).
+**Available now:** [Level 00 — 11 exercises and 19 C solutions](level-00/) · [Level 01 — 12 exercises and 24 C solutions](level-01/) · [Level 02 — 20 exercises and 40 C solutions](level-02/) · [Level 03 — 15 exercises and 30 C solutions](level-03/) · [Level 04 — 14 exercises and 28 C solutions](level-04/).
 
 ## Learning approach
 
