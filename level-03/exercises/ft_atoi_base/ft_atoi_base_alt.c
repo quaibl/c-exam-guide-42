@@ -14,7 +14,8 @@ int ft_atoi_base(const char *str, int str_base)
     }
     while (*str)
     {
-        c = *str++;
+        c = *str;
+        str++;
         if (c >= 'A' && c <= 'F')
             c += 'a' - 'A';
         if (c >= '0' && c <= '9')

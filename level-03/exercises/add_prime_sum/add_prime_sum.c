@@ -9,7 +9,8 @@ static unsigned long positive(char *s)
         s++;
     while (*s >= '0' && *s <= '9')
     {
-        digit = *s++ - '0';
+        digit = *s - '0';
+        s++;
         if (n > ((unsigned long)-1 - digit) / 10)
             return (0);
         n = n * 10 + digit;

@@ -8,8 +8,10 @@ int *ft_range(int start, int end)
     size_t i = 0;
     int *tab;
 
-    len = (size_t)(current > target ? current - target
-            : target - current) + 1;
+    if (current <= target)
+        len = target - current + 1;
+    else
+        len = current - target + 1;
     if (len > (size_t)-1 / sizeof(int))
         return (NULL);
     tab = malloc(len * sizeof(int));
@@ -17,7 +19,8 @@ int *ft_range(int start, int end)
         return (NULL);
     while (i < len)
     {
-        tab[i++] = (int)current;
+        tab[i] = current;
+        i++;
         if (current < target)
             current++;
         else if (current > target)

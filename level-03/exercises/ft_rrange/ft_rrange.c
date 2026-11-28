@@ -6,12 +6,12 @@ int *ft_rrange(int start, int end)
     long last = start;
     size_t len;
     size_t i = 0;
-    int step = 1;
     int *tab;
 
-    if (first > last)
-        step = -1;
-    len = (size_t)((last - first) * step) + 1;
+    if (first <= last)
+        len = last - first + 1;
+    else
+        len = first - last + 1;
     if (len > (size_t)-1 / sizeof(int))
         return (NULL);
     tab = malloc(len * sizeof(int));
@@ -19,7 +19,10 @@ int *ft_rrange(int start, int end)
         return (NULL);
     while (i < len)
     {
-        tab[i] = (int)(first + (long)i * step);
+        if (first <= last)
+            tab[i] = first + (long)i;
+        else
+            tab[i] = first - (long)i;
         i++;
     }
     return (tab);

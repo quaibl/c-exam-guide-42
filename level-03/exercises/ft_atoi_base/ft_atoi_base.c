@@ -26,7 +26,8 @@ int ft_atoi_base(const char *str, int str_base)
     while (d >= 0 && d < str_base)
     {
         n = n * str_base + d;
-        d = digit(*++str);
+        str++;
+        d = digit(*str);
     }
     return ((int)(n * sign));
 }

@@ -5,7 +5,10 @@ static unsigned long read_num(char *s)
     unsigned long n = 0;
 
     while (*s >= '0' && *s <= '9')
-        n = n * 10 + *s++ - '0';
+    {
+        n = n * 10 + *s - '0';
+        s++;
+    }
     return (n);
 }
 
@@ -14,13 +17,19 @@ static void put_num(unsigned long n)
     char buf[32];
     int i = 0;
 
-    do
+    if (n == 0)
+        write(1, "0", 1);
+    while (n > 0)
     {
-        buf[i++] = '0' + n % 10;
+        buf[i] = '0' + n % 10;
+        i++;
         n /= 10;
-    } while (n);
-    while (i)
-        write(1, &buf[--i], 1);
+    }
+    while (i > 0)
+    {
+        i--;
+        write(1, &buf[i], 1);
+    }
 }
 
 int main(int argc, char **argv)
