@@ -10,8 +10,10 @@ char *ft_strrev(char *str)
     while (i < j)
     {
         tmp = str[i];
-        str[i++] = str[j];
-        str[j--] = tmp;
+        str[i] = str[j];
+        str[j] = tmp;
+        i++;
+        j--;
     }
     return (str);
 }

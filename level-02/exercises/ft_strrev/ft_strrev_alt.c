@@ -12,8 +12,9 @@ char *ft_strrev(char *str)
         if (left >= right)
             break;
         tmp = *left;
-        *left++ = *right;
+        *left = *right;
         *right = tmp;
+        left++;
     }
     return (str);
 }

@@ -17,7 +17,11 @@ char *ft_strdup(char *src)
     if (!dst)
         return (NULL);
     while (*src)
-        *p++ = *src++;
+    {
+        *p = *src;
+        p++;
+        src++;
+    }
     *p = '\0';
     return (dst);
 }

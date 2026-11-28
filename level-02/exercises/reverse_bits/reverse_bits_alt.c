@@ -5,8 +5,8 @@ unsigned char reverse_bits(unsigned char octet)
 
     while (i < 8)
     {
-        if ((octet >> i) & 1)
-            result |= 1u << (7 - i);
+        result = result * 2 + octet % 2;
+        octet = octet / 2;
         i++;
     }
     return (result);

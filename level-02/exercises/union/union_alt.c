@@ -6,7 +6,8 @@ static void print_unique(char *s, int *seen)
 
     while (*s)
     {
-        c = (unsigned char)*s++;
+        c = (unsigned char)*s;
+        s++;
         if (!seen[c])
         {
             write(1, &c, 1);

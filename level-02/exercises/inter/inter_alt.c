@@ -3,8 +3,11 @@
 static int contains(const char *s, char c)
 {
     while (*s)
-        if (*s++ == c)
+    {
+        if (*s == c)
             return (1);
+        s++;
+    }
     return (0);
 }
 

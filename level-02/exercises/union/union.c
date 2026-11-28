@@ -14,7 +14,8 @@ int main(int argc, char **argv)
             i = 0;
             while (argv[arg][i])
             {
-                c = (unsigned char)argv[arg][i++];
+                c = (unsigned char)argv[arg][i];
+                i++;
                 if (!seen[c])
                 {
                     write(1, &c, 1);

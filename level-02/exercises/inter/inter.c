@@ -10,10 +10,14 @@ int main(int argc, char **argv)
     if (argc == 3)
     {
         while (argv[2][j])
-            present[(unsigned char)argv[2][j++]] = 1;
+        {
+            present[(unsigned char)argv[2][j]] = 1;
+            j++;
+        }
         while (argv[1][i])
         {
-            c = (unsigned char)argv[1][i++];
+            c = (unsigned char)argv[1][i];
+            i++;
             if (present[c])
             {
                 write(1, &c, 1);
