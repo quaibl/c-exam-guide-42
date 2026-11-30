@@ -9,7 +9,11 @@ unsigned char swap_bits(unsigned char octet)
 int main(int argc, char **argv)
 {
     if (argc == 2)
-        printf("%u\n", (unsigned int)swap_bits((unsigned char)atoi(argv[1])));
+    {
+        unsigned char value = (unsigned char)atoi(argv[1]);
+
+        printf("%u\n", (unsigned int)swap_bits(value));
+    }
     return (0);
 }
 */

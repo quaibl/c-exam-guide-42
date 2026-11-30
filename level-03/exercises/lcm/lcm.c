@@ -26,7 +26,10 @@ int main(int argc, char **argv)
 {
     if (argc == 3)
     {
-        printf("%u\n", lcm((unsigned int)strtoul(argv[1], 0, 10), (unsigned int)strtoul(argv[2], 0, 10)));
+        unsigned int a = (unsigned int)strtoul(argv[1], NULL, 10);
+        unsigned int b = (unsigned int)strtoul(argv[2], NULL, 10);
+
+        printf("%u\n", lcm(a, b));
     }
     return (0);
 }

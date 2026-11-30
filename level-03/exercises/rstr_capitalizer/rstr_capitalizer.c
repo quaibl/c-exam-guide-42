@@ -1,59 +1,35 @@
 #include <unistd.h>
 
+static int blank(char c)
+{
+    return (c == ' ' || c == '\t');
+}
+
 static char lower(char c)
 {
     if (c >= 'A' && c <= 'Z')
-        c += 'a' - 'A';
+        return (c + ('a' - 'A'));
     return (c);
 }
 
 static char upper(char c)
 {
     if (c >= 'a' && c <= 'z')
-        c -= 'a' - 'A';
+        return (c - ('a' - 'A'));
     return (c);
 }
 
-static int blank(char c)
+static void capitalize(const char *s)
 {
-    return (c == ' ' || c == '\t');
-}
-
-static int letter(char c)
-{
-    return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
-}
-
-static void capitalize(char *s)
-{
-    int i = 0;
-    int j;
-    int last;
     char c;
 
-    while (s[i])
+    while (*s)
     {
-        if (blank(s[i]))
-        {
-            write(1, &s[i++], 1);
-            continue;
-        }
-        j = i;
-        last = -1;
-        while (s[j] && !blank(s[j]))
-        {
-            if (letter(s[j]))
-                last = j;
-            j++;
-        }
-        while (i < j)
-        {
-            c = lower(s[i]);
-            if (i == last)
-                c = upper(c);
-            write(1, &c, 1);
-            i++;
-        }
+        c = lower(*s);
+        if (s[1] == '\0' || blank(s[1]))
+            c = upper(c);
+        write(1, &c, 1);
+        s++;
     }
 }
 
@@ -65,8 +41,9 @@ int main(int argc, char **argv)
         write(1, "\n", 1);
     while (i < argc)
     {
-        capitalize(argv[i++]);
+        capitalize(argv[i]);
         write(1, "\n", 1);
+        i++;
     }
     return (0);
 }

@@ -1,51 +1,56 @@
 #include <unistd.h>
 
+static int blank(char c)
+{
+    return (c == ' ' || c == '\t');
+}
+
 static char lower(char c)
 {
     if (c >= 'A' && c <= 'Z')
-        c += 'a' - 'A';
+        return (c + ('a' - 'A'));
     return (c);
 }
 
 static char upper(char c)
 {
     if (c >= 'a' && c <= 'z')
-        c -= 'a' - 'A';
+        return (c - ('a' - 'A'));
     return (c);
 }
 
-static int blank(char c)
-{
-    return (c == ' ' || c == '\t');
-}
-
-static int letter(char c)
-{
-    return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
-}
-
-static int later_letter(char *s)
-{
-    while (*s && !blank(*s))
-    {
-        if (letter(*s))
-            return (1);
-        s++;
-    }
-    return (0);
-}
-
-static void capitalize(char *s)
+static void print_word(const char *start, const char *end)
 {
     char c;
 
-    while (*s)
+    while (start < end)
     {
-        c = lower(*s);
-        if (letter(c) && !later_letter(s + 1))
+        c = lower(*start);
+        if (start + 1 == end)
             c = upper(c);
         write(1, &c, 1);
-        s++;
+        start++;
+    }
+}
+
+static void capitalize(const char *s)
+{
+    const char *start;
+
+    while (*s)
+    {
+        if (blank(*s))
+        {
+            write(1, s, 1);
+            s++;
+        }
+        else
+        {
+            start = s;
+            while (*s && !blank(*s))
+                s++;
+            print_word(start, s);
+        }
     }
 }
 
@@ -57,8 +62,9 @@ int main(int argc, char **argv)
         write(1, "\n", 1);
     while (i < argc)
     {
-        capitalize(argv[i++]);
+        capitalize(argv[i]);
         write(1, "\n", 1);
+        i++;
     }
     return (0);
 }
