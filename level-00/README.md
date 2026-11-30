@@ -2,6 +2,8 @@
 
 11 exercises on output, characters, loops and command-line arguments.
 
+The Level 00 chapter starts on page 10 of the [Complete C Exam Guide](https://github.com/quaibl/c-exam-guide-42/releases/tag/v1.0.0).
+
 - [hello](exercises/hello/)
 - [only_a](exercises/only_a/)
 - [only_z](exercises/only_z/)
