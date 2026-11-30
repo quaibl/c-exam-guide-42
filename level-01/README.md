@@ -2,6 +2,8 @@
 
 12 exercises. Compile one solution at a time.
 
+The Level 01 chapter starts on page 32 of the [Complete C Exam Guide](https://github.com/quaibl/c-exam-guide-42/releases/tag/v1.0.0).
+
 - [ft_strlen](exercises/ft_strlen/)
 - [ft_putstr](exercises/ft_putstr/)
 - [ft_strcpy](exercises/ft_strcpy/)

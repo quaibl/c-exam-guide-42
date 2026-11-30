@@ -2,6 +2,8 @@
 
 15 exercises · 30 solutions
 
+The Level 03 chapter starts on page 135 of the [Complete C Exam Guide](https://github.com/quaibl/c-exam-guide-42/releases/tag/v1.0.0).
+
 1. [paramsum](exercises/paramsum/)
 2. [tab_mult](exercises/tab_mult/)
 3. [pgcd](exercises/pgcd/)

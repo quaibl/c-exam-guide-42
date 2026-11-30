@@ -2,6 +2,8 @@
 
 14 exercises · 28 solutions
 
+The Level 04 chapter starts on page 199 of the [Complete C Exam Guide](https://github.com/quaibl/c-exam-guide-42/releases/tag/v1.0.0).
+
 1. [fprime](exercises/fprime/)
 2. [ft_itoa](exercises/ft_itoa/)
 3. [ft_itoa_base](exercises/ft_itoa_base/)

@@ -2,6 +2,8 @@
 
 20 exercises · 40 solutions
 
+The Level 02 chapter starts on page 71 of the [Complete C Exam Guide](https://github.com/quaibl/c-exam-guide-42/releases/tag/v1.0.0).
+
 1. [ft_strcmp](exercises/ft_strcmp/)
 2. [ft_strrev](exercises/ft_strrev/)
 3. [ft_strdup](exercises/ft_strdup/)
